@@ -7,12 +7,19 @@ export type CachedItem<T> = {
 	store: T;
 };
 
-class Cache<K, V> {
+export class Cache<K, V> {
 	private data: Collection<K, CachedItem<V>>;
 	constructor() {
 		this.data = new Collection();
 	}
 
+	public add(key: K, val: V) {
+		this.data.set(key, {
+			age: Date.now().toString(),
+			store: val
+		});
+	}
+	
 	public get(key: K): V | undefined {
 		return this.data.get(key)?.store;
 	}
@@ -34,17 +41,17 @@ type SweeperOpts = {
 
 
 
-class Sweeper<K, V> extends Base {
+export class Sweeper<K, V> extends Base {
 	private interval: number;
 	private size: number;
 	private ttl: number;
 	private cache: Cache<K, V>;
-	constructor(client: VortexJS, cache: Cache<K, V>, opts: SweeperOpts) {
+	constructor(client: VortexJS, cache: Cache<K, V>, opts?: SweeperOpts) {
 		super(client);
-		
-		this.interval = (opts.interval ?? 10) * 60; // minutes * 60
-		this.size 		= opts.size;
-		this.ttl = opts.ttl;
+		console.log("Set up new sweeper");
+		this.interval = (opts?.interval ?? 10) * 60; // minutes * 60
+		this.size 		= opts?.size ?? 100;
+		this.ttl = (opts?.ttl ?? 60) * 60;
 		
 		this.cache = cache;
 	}
@@ -54,6 +61,3 @@ class Sweeper<K, V> extends Base {
 	}
 }
 
-class TtlCache extends Cache {
-	
-}

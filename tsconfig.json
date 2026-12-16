@@ -6,8 +6,8 @@
     "outDir": "./dist",
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "es6",
-    "target": "es6",
+    "module": "NodeNext",
+    "target": "ESNext",
     "types": ["node"],
     "lib": ["esnext", "DOM"],
     // For nodejs:
@@ -22,11 +22,11 @@
     // "noUncheckedIndexedAccess": true,
     // "exactOptionalPropertyTypes": true,
     // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
     // "noUnusedLocals": true,
     // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
+    "noFallthroughCasesInSwitch": true,
     // "noPropertyAccessFromIndexSignature": true,
     // Recommended Options
     "strict": true,
@@ -44,5 +44,5 @@
     "experimentalDecorators": true,
   },
   "exclude": ["node_modules"],
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "APIData.ts", "src/core/Cache.ts", "src/core/Collection.ts"],
 }

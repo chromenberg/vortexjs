@@ -8,7 +8,7 @@ export class Collection<K, V> extends Map<K, V> {
   }
 
   /**
-   * Functions identical to {@link Map.set()}. Returns inputted data instead
+   * Functions identical to ts doesnt like this. Returns inputted data instead
    * @param key
    * @param value
    * @returns

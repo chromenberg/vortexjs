@@ -1,7 +1,7 @@
 import type { Collection } from "../../core/Collection.js";
 import type { VortexJS } from "../VortexJS.js";
 
-export class BaseManager<T> {
+export class BaseManager {
 	// private data: Collection<string, T>;
 	protected client: VortexJS;
 	protected api: typeof this.client.api;

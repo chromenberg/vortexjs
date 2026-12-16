@@ -7,14 +7,8 @@ export type ConstructorBatchItem = BatchedItem<VoidFunction> | VoidFunction;
 
 export class Batched {
 	private data: BatchedItem<VoidFunction>[] = [];
-	constructor(cbs: ConstructorBatchItem[]) {
-		cbs.forEach(cb => {
-			if (typeof cb === "function") {
-				this.data.push(Batched.toBatchedItem(cb));
-			} else {
-				this.data.push(cb);
-			}
-		});
+	constructor(cbs?: ConstructorBatchItem[]) {
+		cbs?.forEach(this.add);
 	}
 
 	public async runAsync() {
@@ -27,6 +21,14 @@ export class Batched {
 		for (const item of this.data) {
 			item.cb.call(item.ctx);
 		};
+	}
+
+	public add(item: ConstructorBatchItem) {
+		if (typeof item === "function") {
+			this.data.push(Batched.toBatchedItem(item));
+		} else {
+			this.data.push(item);
+		}
 	}
 	
 	static toBatchedItem<I>(item: I, ctx?: Object): BatchedItem<I>  {

@@ -1,10 +1,11 @@
 import type { RawPlayer, Status } from "../../types/Player.js";
 import type { VortexJS } from "../VortexJS.js";
-import { Base } from "./BaseClass.js";
+import { Base } from "../../core/BaseClass.js";
 
 export class Player extends Base {
 	// i do not care about users changing stuff right now
 	public readonly name: string;
+	public readonly id: number;
 	public readonly previousNames?: string[];
 	public bio: string;
 
@@ -21,6 +22,7 @@ export class Player extends Base {
 		super(client);
 
 		this.name = player.username;
+		this.id = player.id;
 		// TODO: groups should link to a group manager
 		// this.groups =
 		

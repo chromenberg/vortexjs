@@ -1,15 +1,22 @@
+import type { RawPlayer } from "../../types/Player.js";
 import { Player } from "../structs/Player.js";
 import type { VortexJS } from "../VortexJS.js";
 import { CachedManager } from "./CachedManager.js";
 
-export class PlayerManager extends CachedManager {
+// TODO(raine): No longer inherit cachedmanager as its methods can cause some weirdness with the manager
+export class PlayerManager extends CachedManager<string, Player> {
 	constructor(parent: VortexJS) {
 		super(parent);
 	}
 
-
+	protected override _build(data: RawPlayer): Player {
+		return new Player(this.client, data);
+	}
+	protected override _fetch(id: number): Promise<RawPlayer> {
+		return this.api.getUser(id);
+	}
 	public async get(id: number) {
-		return new Player(this.client, await this.api.getUser(id));
+		return await this.fetch(id.toString());
 	}
 	public getPlayerById(id: number) {
 		return this.get(id);

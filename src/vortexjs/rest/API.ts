@@ -65,7 +65,7 @@ export class API {
 		return this.get(`/following/${id}`);
 	}
 
-	userFriends(id: number): Promise<RawFriend> {
+	userFriends(id: number): Promise<RawFriend[]> {
 		return this.get(`/friends/${id}`);
 	}
 

@@ -36,4 +36,8 @@ export class CachedManager<K, V> extends BaseManager {
 		console.log(`${key} is in cache`)
 		return this._cache.get(key) as V; // also returned as V because this will never be undefined
 	}
+
+	public get cache(): Cache<K, V> {
+		return this._cache;
+	}
 }

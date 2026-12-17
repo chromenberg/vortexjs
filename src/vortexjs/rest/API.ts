@@ -1,6 +1,6 @@
 import axios from "axios";
 import type { VortexJS } from "../VortexJS.js";
-import type { RawPlayer } from "../../types/Player.js";
+import type { RawFriend, RawPlayer } from "../../types/Player.js";
 import type { UserSearchResult } from "../../types/Search.js";
 
 const baseURL = "https://playvortex.io";
@@ -25,7 +25,7 @@ export class API {
 		return this.#config;
 	}
 	
-	async get(route: string) {
+	async get<T>(route: string): Promise<T> {
 		return new Promise((res, err) => {
 			axios.get(baseRoute+route, {
 				// httpsAgent: this.config.agent,
@@ -65,7 +65,7 @@ export class API {
 		return this.get(`/following/${id}`);
 	}
 
-	userFriends(id: number) {
+	userFriends(id: number): Promise<RawFriend> {
 		return this.get(`/friends/${id}`);
 	}
 
@@ -90,7 +90,7 @@ export class API {
 	}
 
 	getUser(id: number): Promise<RawPlayer> {
-		return this.get(`/users/${id}`) as Promise<RawPlayer>;
+		return this.get(`/users/${id}`);
 	}
 
 	getUserOutfit(id: number) {
@@ -98,6 +98,6 @@ export class API {
 	}
 
 	searchUser(name: string): Promise<UserSearchResult[]> {
-		return this.get(`/users/search?q=${name}`) as Promise<UserSearchResult[]>;
+		return this.get(`/users/search?q=${name}`);
 	}
 }

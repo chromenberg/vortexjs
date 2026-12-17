@@ -1,4 +1,5 @@
 import { Batched } from "../core/Batched.js";
+import { FriendManager } from "./managers/Friends.js";
 import { PlayerManager } from "./managers/Players.js";
 import { API } from "./rest/API.js";
 
@@ -20,6 +21,11 @@ export class VortexJS {
 	#token: string;
 	#api: API;
 	public players: PlayerManager;
+	
+	/**
+	 * @private - internal use for player friend data. do not use
+	 */
+	public friends: FriendManager;
 	constructor(opts?: VortexJSOpts) {
 		const batch = new Batched();
 		this.sweepers = {
@@ -34,7 +40,7 @@ export class VortexJS {
 		this.#token = "";
 		this.#api = new API(this);
 		this.#api.setUserAgent(opts?.agent ?? "VortexJS v0.0.2");
-		
+		this.friends = new FriendManager(this);
 		this.players = new PlayerManager(this);
 
 		const interval = (opts?.sweep?.interval ?? 10) * 60 * 1000;

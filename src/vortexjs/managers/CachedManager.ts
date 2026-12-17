@@ -1,27 +1,29 @@
 import { Cache, Sweeper } from "../../core/Cache.js";
-import type { Named } from "../../types/BaseTypes.js";
+import type { ID, Named } from "../../types/BaseTypes.js";
 import type { VortexJS } from "../VortexJS.js";
 import { BaseManager } from "./BaseManager.js";
 
 export class CachedManager<K, V> extends BaseManager {
 	protected _cache: Cache<K, V>;
-	constructor(client: VortexJS, name?: string) {
+	constructor(client: VortexJS, sweep?: boolean) {
 		super(client);
-		
 		this._cache = new Cache();
-		const sweeper = new Sweeper(client, this._cache);
-		
-		this.client.sweepers.batch.add({
-			cb: sweeper.run,
-			ctx: sweeper,
-		});
+
+		if (sweep || sweep === undefined) {
+			const sweeper = new Sweeper(client, this._cache);
+			
+			this.client.sweepers.batch.add({
+				cb: sweeper.run,
+				ctx: sweeper,
+			});
+		}
 	}
 
 	protected _build(data: any) {
 		throw new Error("build was not implemented in child of CachedManager");
 	}
 
-	protected _fetch(id: number) {
+	protected _fetch(id: ID) {
 		throw new Error("fetch was not implemented in child of CachedManager");
 	}
 	

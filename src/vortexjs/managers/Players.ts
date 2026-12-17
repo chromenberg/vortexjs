@@ -1,10 +1,11 @@
+import type { ID } from "@type/BaseTypes.js";
 import type { RawPlayer } from "../../types/Player.js";
 import { Player } from "../structs/Player.js";
 import type { VortexJS } from "../VortexJS.js";
 import { CachedManager } from "./CachedManager.js";
 
 // TODO(raine): No longer inherit cachedmanager as its methods can cause some weirdness with the manager
-export class PlayerManager extends CachedManager<string, Player> {
+export class PlayerManager extends CachedManager<ID, Player> {
 	constructor(parent: VortexJS) {
 		super(parent);
 	}
@@ -15,11 +16,9 @@ export class PlayerManager extends CachedManager<string, Player> {
 	protected override _fetch(id: number): Promise<RawPlayer> {
 		return this.api.getUser(id);
 	}
-	public async get(id: number) {
-		return await this.fetch(id.toString());
-	}
+	
 	public getPlayerById(id: number) {
-		return this.get(id);
+		return this.fetch(id);
 	}
 
 	public getPlayerByName(name: string): Promise<Player> {
@@ -32,9 +31,12 @@ export class PlayerManager extends CachedManager<string, Player> {
 						return;
 					}
 		
-					this.get(data[0]?.id)
+					this.fetch(data[0]?.id)
 						.then(user => res(user));
 				}).catch(err);
 		});
 	}
 }
+
+// NOTE(raine): for a players friends, this can just WeakRef the player in the playermanager i guess, so we dont store more data
+export class WeakPlayerManager { };

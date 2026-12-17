@@ -7,7 +7,9 @@
 
     "paths": {
     	"@type/*": ["./src/types/*"],
-     	"@core/*": ["./src/core/*"]
+     	"@core/*": ["./src/core/*"],
+      // Shorthand for @core/decorators/*
+      "@deco/*": ["./src/core/decorators/*"]
     },
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
@@ -49,5 +51,5 @@
     "experimentalDecorators": true,
   },
   "exclude": ["node_modules"],
-  "include": ["src/**/*", "APIData.ts", "src/core/Cache.ts", "src/core/Collection.ts"],
+  "include": ["src/**/*"],
 }
